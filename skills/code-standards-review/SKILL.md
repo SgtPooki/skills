@@ -166,6 +166,18 @@ the canonical list). Use these lenses, matched one-to-one to its rows:
   comparison can express, including in tests and mocks. Comments use plain
   words a newcomer can read; shorthand only the author understands is a
   finding.
+  **Resource lifecycle**: for everything the diff opens — file handle,
+  stream, socket, HTTP response body, child process, timer, listener,
+  subscription, lock, temp file or directory — find its release on the
+  throw path and on the early-exit path
+  (consumer `break`s a `for await`, generator `return()`, cancelled stream,
+  aborted signal). Expect the language's structural release (`try/finally`,
+  `using`, `stream.pipeline`, `defer`, `with`, RAII). Hand-called `.next()`
+  skips the `return()` that `for await` issues, so it needs its own
+  `finally`. A function closes a passed-in iterator or stream exactly when
+  it owns it, and ownership is readable at the call site. An unread HTTP
+  response body is cancelled or drained. Released on the happy path only is
+  a leak — a concrete failure, so a `blocker`, never a `suggestion`.
 - **Domain model**: bounded contexts, ubiquitous language, invariants in the
   owning model, vendor terms translated at edges. Weight schema/wire-format/
   public-type changes heaviest — data-model mistakes outlive code mistakes.
@@ -191,7 +203,9 @@ the canonical list). Use these lenses, matched one-to-one to its rows:
   another test's failure mode, or exists to prove the code does what it was
   just written to do. A test that encodes a design smell makes the smell
   harder to remove: name it and say delete. Coverage gaps and surplus tests
-  are both findings — report the surplus by test title.
+  are both findings — report the surplus by test title. Code that opens a
+  resource needs one test that exits early (a throw, or the consumer
+  stopping) and asserts the release.
 - **Security**: authn/authz, input validation, injection, secrets, unsafe
   defaults, dependency/supply-chain surface.
 - **Observability**: new runtime paths need enough logs, metrics, traces, or
@@ -207,6 +221,14 @@ the canonical list). Use these lenses, matched one-to-one to its rows:
   Existing user-facing copy is agreed wording: it stays word for word unless
   its meaning has significantly changed. Reflowing or re-wrapping copy so the
   diff reads as a rewrite counts as rewording.
+  **Error messages**: an error a person will read says what failed, why,
+  and what to do next, in one or two lines. A raw upstream payload in the
+  message is a finding: an interpolated response body (`await res.text()`),
+  serialized JSON, an HTML error page, a stack trace. Expect the upstream's
+  own message field pulled out (`error.message`), a bounded fallback when
+  the body is not the expected shape, the status code kept, and the full
+  payload on `cause` or in debug logs. Raw bodies and URLs can carry
+  tokens, so a dumped one is also a Security finding.
 
 Evaluate all ten dimensions in both modes — quick mode omits the table, not
 the sweep; any `not assessed` dimension must surface in the quick scope note.
