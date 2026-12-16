@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# run-role <role> <claude|codex|agy|cursor-agent|omp> <task text or file> [model]
+# Read-only review runs. The role file is the prompt preamble (system prompt where the CLI has one).
+set -euo pipefail
+[ $# -ge 3 ] || { echo "usage: run-role <role> <claude|codex|agy|cursor-agent|omp> <task text or file> [model]" >&2; exit 2; }
+ROLES="$(cd "$(dirname "$0")/../roles" && pwd)"
+role="$ROLES/$1.md"; cli="$2"; task="$3"; model="${4:-}"
+[ -f "$role" ] || { echo "no role '$1'. have: $(cd "$ROLES" && ls *.md | sed 's/\.md$//' | tr '\n' ' ')" >&2; exit 1; }
+case "$cli" in claude|codex|agy|cursor-agent|omp) ;; *) echo "cli '$cli' must be one of: claude codex agy cursor-agent omp" >&2; exit 1 ;; esac
+command -v "$cli" >/dev/null || { echo "$cli is not on PATH" >&2; exit 1; }
+[ -f "$task" ] && task="$(cat "$task")"
+guard="You are the role described above. Do the task yourself, read-only. Do not call other agent CLIs."
+ask="$guard"$'\n\nTask: '"$task"
+body="$(cat "$role")"$'\n\n---\n'"$ask"
+case "$cli" in
+  claude)       claude -p --model "${model:-fable}" --append-system-prompt-file "$role" "$ask" --allowedTools Bash,Read,Glob,Grep ;;
+  codex)        printf '%s\n' "$body" | codex exec --skip-git-repo-check -s read-only ${model:+-m "$model"} - ;;
+  agy)          agy -p "$body" --model "${model:-Gemini 4 Neon (Medium)}" --dangerously-skip-permissions --print-timeout 8m ;;
+  cursor-agent) cursor-agent --print --force --output-format text ${model:+--model "$model"} -- "$body" ;;
+  omp)          omp -p --no-session ${model:+--model "$model"} --append-system-prompt "$role" "$ask" ;;
+esac

@@ -37,6 +37,18 @@ Cross-agent review for specs, plans, code changes, pull requests, and design dec
 
 Keeps the reviewer different from the authoring agent — if Claude wrote the work, it reviews with Cursor or Codex, and vice versa.
 
+### organization
+
+Stand up a named team of agents with fixed roles and keep a reusable record of it, so "check with my design team" runs the same roster every time. Roles are written once in `roles/` and shared across teams; `bin/run-role` runs a role on another agent CLI (claude, codex, agy, cursor-agent, omp), read-only, by passing the role file as the prompt preamble.
+
+```
+"check with my design team on https://example.com"
+"spin up a review board for this plan"
+skills/organization/bin/run-role accessibility-auditor codex "Audit ./index.html"
+```
+
+Ships four design-review roles adapted from [agency-agents](https://github.com/msitarzewski/agency-agents) (MIT). Team records are plain markdown and stay in a folder of your own; the skill names the path it reads.
+
 ### beads
 
 Layer [beads](https://github.com/steveyegge/beads) (`bd`) on top of GitHub Issues to give multiple agents (Claude, Codex, Cursor, Gemini) a local, atomic, conflict-free task queue. GitHub Issues stays canonical for specs and `fixes #N` commit closure; beads handles claim races, PR-review lifecycle, and worktree discipline.
