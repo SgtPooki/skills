@@ -37,6 +37,18 @@ Cross-agent review for specs, plans, code changes, pull requests, and design dec
 
 Keeps the reviewer different from the authoring agent — if Claude wrote the work, it reviews with Cursor or Codex, and vice versa.
 
+### organization
+
+Run a named team of agents with fixed roles and keep a reusable record of it, so "check with my QA team" runs the same roster every time. A record says what each seat needs (shell, network, a browser, a repo); the lead of a run picks the CLI and model for each seat. `bin/run-role` runs one role on one agent CLI (claude, codex, agy, cursor-agent, omp), read-only, with the role file as the prompt preamble.
+
+```
+"check with my QA team on https://example.com"
+"spin up a review board for this plan"
+skills/organization/bin/run-role accessibility-auditor codex "Audit ./index.html"
+```
+
+Ships 51 roles: 44 are exact copies from [agency-agents](https://github.com/msitarzewski/agency-agents), [awesome-claude-code-subagents](https://github.com/VoltAgent/awesome-claude-code-subagents) and [awesome-codex-subagents](https://github.com/VoltAgent/awesome-codex-subagents) (MIT; sources and commits in `roles/SOURCES.md`), 7 are hand-written. Team records are plain markdown in a folder of your own (`~/.organizations/` or `$ORGANIZATIONS_DIR`); `examples/qa-team.md` is one to copy. Needs at least one of the five CLIs on PATH and `timeout` (GNU coreutils; `brew install coreutils` on macOS).
+
 ### beads
 
 Layer [beads](https://github.com/steveyegge/beads) (`bd`) on top of GitHub Issues to give multiple agents (Claude, Codex, Cursor, Gemini) a local, atomic, conflict-free task queue. GitHub Issues stays canonical for specs and `fixes #N` commit closure; beads handles claim races, PR-review lifecycle, and worktree discipline.

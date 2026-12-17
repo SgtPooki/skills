@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# run-role <role> <claude|codex|agy|cursor-agent|omp> <task file, or task text of two or more words> [model]
+# No role or team is tied to a CLI or model: the caller picks both. When [model] is left out every CLI uses its own configured model. Time limits: claude, codex, cursor-agent 10m, agy 8m, omp 20m; a seat cut by `timeout` exits 124.
+# Read-only review runs; a seat that edits files does not go through here. The CLI itself denies writes on codex (sandbox) and omp (tool list, no shell); on claude, agy and cursor-agent read-only is only the guard sentence below. Extra words mean an unquoted task: pass a file. The role file is the prompt preamble (system prompt where the CLI has one).
+set -euo pipefail
+[ $# -ge 3 ] && [ $# -le 4 ] || { echo "usage: run-role <role> <claude|codex|agy|cursor-agent|omp> <task file, or task text of two or more words> [model]" >&2; exit 2; }
+ROLES="$(cd "$(dirname "$0")/../roles" && pwd)"
+role="$ROLES/$1.md"; cli="$2"; task="$3"; model="${4:-}"
+[[ "$1" =~ ^[a-z0-9-]+$ ]] && [ -f "$role" ] || { echo "no role '$1'. have: $(cd "$ROLES" && ls *.md | grep -v SOURCES | sed 's/\.md$//' | tr '\n' ' ')" >&2; exit 1; }
+case "$cli" in claude|codex|agy|cursor-agent|omp) ;; *) echo "cli '$cli' must be one of: claude codex agy cursor-agent omp" >&2; exit 1 ;; esac
+command -v "$cli" >/dev/null || { echo "$cli is not on PATH" >&2; exit 1; }
+[ "$cli" = agy ] || command -v timeout >/dev/null || { echo "timeout is not on PATH (GNU coreutils; on macOS: brew install coreutils)" >&2; exit 1; }
+if [ -f "$task" ]; then task="$(cat -- "$task")"; elif [[ "$task" != *[[:space:]]* ]]; then echo "task '$task' is one word and not an existing file. Give the task text or a file path" >&2; exit 1; fi
+[ -n "${task//[[:space:]]/}" ] || { echo "task is empty" >&2; exit 1; }
+guard="You are the role described above. Do the task yourself. Print your full report to stdout; do not write it to a file. Read-only against the target: write nothing except scripts and evidence in folders the task names. Do not call other agent CLIs (claude, codex, agy, cursor-agent, omp), not even to reproduce something. This is a one-shot run and the Task wins over the role: ignore any role step that conflicts with the Task, calls another agent, or waits for an answer (state what you assumed); a check that needs a tool you do not have is NOT TESTED, or BLOCKED where the role says to stop."
+ask="$guard"$'\n\nTask: '"$task"
+body="$(cat -- "$role")"$'\n\n---\n'"$ask"
+case "$cli" in
+  claude)       timeout 10m claude -p ${model:+--model "$model"} --append-system-prompt-file "$role" "$ask" --allowedTools Bash,Read,Glob,Grep,WebSearch,WebFetch </dev/null ;;
+  codex)        printf '%s\n' "$body" | timeout 10m codex exec --skip-git-repo-check -s read-only ${model:+-m "$model"} - ;;
+  agy)          agy -p "$body" ${model:+--model "$model"} --dangerously-skip-permissions --print-timeout 8m </dev/null ;;
+  cursor-agent) timeout 10m cursor-agent --print --force --output-format text ${model:+--model "$model"} -- "$body" </dev/null ;;
+  omp)          timeout 20m omp -p --no-session --no-tools --tools read,grep,glob,web_search ${model:+--model "$model"} --append-system-prompt "$role" "$ask" </dev/null | awk '!/^Working\.\.\.$/{print; n++} END{exit !n}' ;; # omp waits on an open stdin and prints a status line; no output at all is a failure
+esac
