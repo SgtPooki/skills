@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # run-role <role> <claude|codex|agy|cursor-agent|omp> <task file, or task text of two or more words> [model]
-# No role or team is tied to a CLI or model: the caller picks both. When [model] is left out every CLI uses its own configured model. Time limits: claude, codex, cursor-agent 10m, agy 8m, omp 20m; a seat cut by `timeout` exits 124.
-# Read-only review runs; a seat that edits files does not go through here. The CLI itself denies writes on codex (sandbox) and omp (tool list, no shell); on claude, agy and cursor-agent read-only is only the guard sentence below. Extra words mean an unquoted task: pass a file. The role file is the prompt preamble (system prompt where the CLI has one).
+# No role or team is tied to a CLI or model: the caller picks both. When [model] is left out every CLI uses its own configured model. Time limits: claude, codex, cursor-agent 10m, agy 8m, omp 40m; a seat cut by `timeout` exits 124.
+# Read-only review runs; a seat that edits files does not go through here. The CLI itself denies writes only on codex (sandbox); on claude, agy, cursor-agent and omp read-only is only the guard sentence below. Extra words mean an unquoted task: pass a file. The role file is the prompt preamble (system prompt where the CLI has one).
 set -euo pipefail
 [ $# -ge 3 ] && [ $# -le 4 ] || { echo "usage: run-role <role> <claude|codex|agy|cursor-agent|omp> <task file, or task text of two or more words> [model]" >&2; exit 2; }
 ROLES="$(cd "$(dirname "$0")/../roles" && pwd)"
@@ -20,5 +20,5 @@ case "$cli" in
   codex)        printf '%s\n' "$body" | timeout 10m codex exec --skip-git-repo-check -s read-only ${model:+-m "$model"} - ;;
   agy)          agy -p "$body" ${model:+--model "$model"} --dangerously-skip-permissions --print-timeout 8m </dev/null ;;
   cursor-agent) timeout 10m cursor-agent --print --force --output-format text ${model:+--model "$model"} -- "$body" </dev/null ;;
-  omp)          timeout 20m omp -p --no-session --no-tools --tools read,grep,glob,web_search ${model:+--model "$model"} --append-system-prompt "$role" "$ask" </dev/null | awk '!/^Working\.\.\.$/{print; n++} END{exit !n}' ;; # omp waits on an open stdin and prints a status line; no output at all is a failure
+  omp)          set +e; timeout 40m omp -p --no-session --no-tools --tools read,grep,glob,web_search,bash --thinking low ${model:+--model "$model"} --append-system-prompt "$role" "$ask" </dev/null | awk '!/^Working\.\.\.$/{print; n++} END{exit !n}'; rc=("${PIPESTATUS[@]}"); exit $(( rc[0] ? rc[0] : rc[1] )) ;; # omp waits on an open stdin and prints a status line; no output at all is a failure; timeout's 124 wins over awk's 1
 esac
