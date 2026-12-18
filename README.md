@@ -104,6 +104,31 @@ Solves one issue with the smallest correct diff, then loops it through unit-test
 /quick-fix 479
 ```
 
+### idea-gate
+
+Gates a business idea on market evidence before any prototype is built: who has the problem, the highest rung of evidence with a source, the population that can buy this year, the trigger, and the cheapest experiment that could prove it wrong with its kill criteria. Ends in EXPERIMENT, BUILD, PARK or DROP.
+
+```
+/idea-gate a tool that verifies backups can be restored
+```
+
+### offer
+
+Turns a product into an offer a buyer can say yes or no to (six answers, one sentence, a test), and designs the wedge offer for a product too big to buy cold.
+
+```
+/offer managed backup service for small law firms
+```
+
+### problem-inventory
+
+Keeps an inventory of problems real people have stated, each with its sightings (who, exact quote, source, date). Ingests call notes, replies and threads, or interviews you; the count of people behind a problem comes from sightings that are firsthand and independent. Makes an inventory wherever you point it and refuses a public repo.
+
+```
+/problem-inventory ingest notes/2026-12-03-call.md
+/problem-inventory interview me about my time at <company>
+```
+
 ### review-stack
 
 Runs every review skill on one diff and merges the results into one report: reflect and anti-slop first for code written in this session, then code-standards-review (or review-pr for a PR), anorth-review, unit-test-quality, and ponytail-review. It then runs writing-core, anti-slop, and my-voice on the prose. Reviews of someone else's change are report only.
