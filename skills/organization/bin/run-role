@@ -20,5 +20,5 @@ case "$cli" in
   codex)        printf '%s\n' "$body" | timeout 10m codex exec --skip-git-repo-check -s read-only ${model:+-m "$model"} - ;;
   agy)          agy -p "$body" ${model:+--model "$model"} --dangerously-skip-permissions --print-timeout 8m </dev/null ;;
   cursor-agent) timeout 10m cursor-agent --print --force --output-format text ${model:+--model "$model"} -- "$body" </dev/null ;;
-  omp)          set +e; timeout 40m omp -p --no-session --no-tools --tools read,grep,glob,web_search,bash --thinking low ${model:+--model "$model"} --append-system-prompt "$role" "$ask" </dev/null | awk '!/^Working\.\.\.$/{print; n++} END{exit !n}'; rc=("${PIPESTATUS[@]}"); exit $(( rc[0] ? rc[0] : rc[1] )) ;; # omp waits on an open stdin and prints a status line; no output at all is a failure; timeout's 124 wins over awk's 1
+  omp)          set +e; $(command -v caffeinate >/dev/null && echo "caffeinate -is") timeout 40m omp -p --no-session --no-tools --tools read,grep,glob,web_search,bash --thinking low ${model:+--model "$model"} --append-system-prompt "$role" "$ask" </dev/null | awk '!/^Working\.\.\.$/{print; n++} END{exit !n}'; rc=("${PIPESTATUS[@]}"); exit $(( rc[0] ? rc[0] : rc[1] )) ;; # omp waits on an open stdin and prints a status line; no output at all is a failure; timeout's 124 wins over awk's 1
 esac
