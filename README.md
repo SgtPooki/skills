@@ -120,6 +120,15 @@ Turns a product into an offer a buyer can say yes or no to (six answers, one sen
 /offer managed backup service for small law firms
 ```
 
+### problem-inventory
+
+Keeps an inventory of problems real people have stated, each with its sightings (who, exact quote, source, date). Ingests call notes, replies and threads, or interviews you; the count of people behind a problem comes from sightings that are firsthand and independent. Makes an inventory wherever you point it and refuses a public repo.
+
+```
+/problem-inventory ingest notes/2026-12-03-call.md
+/problem-inventory interview me about my time at <company>
+```
+
 ### review-stack
 
 Runs every review skill on one diff and merges the results into one report: reflect and anti-slop first for code written in this session, then code-standards-review (or review-pr for a PR), anorth-review, unit-test-quality, and ponytail-review. It then runs writing-core, anti-slop, and my-voice on the prose. Reviews of someone else's change are report only.
