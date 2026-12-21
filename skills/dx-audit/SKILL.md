@@ -1,6 +1,6 @@
 ---
 name: dx-audit
-description: Audit developer experience (DX/UX) of a library or tool across four surfaces — CLI, programmatic library/API, server/service, and GitHub Action — using measurable checks, clean consumer fixtures, and remediation-oriented scoring. Use when asked to audit DX, usability, onboarding, docs, examples, error handling, API ergonomics, or automation surfaces of a package you maintain.
+description: Audit the developer experience of a library or tool across its CLI, library API, service and GitHub Action surfaces, with measurable checks and scored fixes. Use when asked to audit DX, usability, onboarding, docs, error handling or API ergonomics of a package you maintain.
 allowed-tools: Bash, Read, Glob, Grep, Edit, Write, WebFetch
 metadata:
   short-description: Measurable DX/UX audit across CLI, API, service, and Action surfaces

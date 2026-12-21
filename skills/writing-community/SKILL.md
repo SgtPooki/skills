@@ -2,11 +2,9 @@
 name: writing-community
 description: >-
   Write project-authored public communication: release notes, announcements,
-  changelogs, launch posts, and status updates — text that speaks AS the
-  project. Always use with writing-core. Do NOT use for the user's personal
-  posts, replies, or messages (that's their personal author-voice skill); if
-  the user personally announces project news, use this skill for structure
-  and add the author-voice overlay for idiom.
+  changelogs, launch posts, status updates. Always use with writing-core. For
+  the user's own posts and replies use their author-voice skill, added as an
+  overlay when they announce project news personally.
 ---
 
 # Writing Community

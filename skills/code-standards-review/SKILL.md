@@ -1,16 +1,10 @@
 ---
 name: code-standards-review
 description: >-
-  Verdict-first standards review (PASS / PASS WITH CONCERNS / FAIL) of a code
-  change — GitHub PR, branch, local diff, or pasted diff — against repo
-  conventions first, then cross-cutting engineering standards. Use when the
-  user asks for a standards review, PR review, pre-merge gate, or
-  architecture audit — and after completing a non-trivial code change, as a
-  quick-mode self-check that the change aligns with repo patterns and best
-  practices. Also use when starting a new project or auditing a young repo's
-  foundations (greenfield mode). Not for diagnosing why code fails
-  (debugging) and not a dedicated defect hunt: it reviews changes, it does
-  not fix them.
+  Verdict-first standards review (PASS / PASS WITH CONCERNS / FAIL) of a PR,
+  branch or diff against repo conventions, then general engineering standards.
+  Use for standards reviews, pre-merge gates, architecture or greenfield
+  audits, and as a self-check after a non-trivial change. Not for debugging.
 ---
 
 # Code Standards Review

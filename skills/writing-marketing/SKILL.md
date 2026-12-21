@@ -1,20 +1,10 @@
 ---
 name: writing-marketing
 description: >-
-  Write persuasion-first broadcast copy: sales pitches and pitch emails, cold
-  outreach, X/Twitter promotional posts and threads, landing/launch copy, and
-  replies courting a prospect. Always use with writing-core (it routes,
-  supplies the prose non-negotiables, and provides the writingcheck gate).
-  Do NOT select for docs (writing-docs), tracker text (github-writing),
-  decision records (writing-spec), or project release notes
-  (writing-community) unless the user EXPLICITLY asks for a
-  persuasion/sales/conversion pass ("more salesy", "more persuasive",
-  "stronger hook", "position this better", "sell it harder") on an existing
-  or newly created base draft — then it runs in pass mode: the base scenario
-  keeps structure and the gate; this skill contributes hook, specificity, and
-  its honesty rules. Ambiguous requests ("improve", "make it compelling",
-  "engaging", "polish") keep the base scenario only.
-  When the user signs the message personally, add their author-voice overlay.
+  Write persuasion-first copy: sales pitches, cold outreach, promotional posts
+  and threads, landing or launch copy, replies to prospects. Always use with
+  writing-core. Not for docs, tracker text, specs or release notes unless the
+  user explicitly asks for a sales pass ("more salesy", "sell it harder").
 ---
 
 # Marketing writing

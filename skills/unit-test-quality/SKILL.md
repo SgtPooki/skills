@@ -1,6 +1,6 @@
 ---
 name: unit-test-quality
-description: Use when reviewing, validating, or grading unit tests in a PR, a diff, or a test file. Judges whether existing or proposed unit tests are trustworthy, flags hard violations by rule ID, and applies extra checks when the tests were written by an AI agent. Not for writing tests, and not for integration or end-to-end tests.
+description: Use when reviewing, validating or grading unit tests in a PR, diff or test file. Flags untrustworthy tests by rule ID, with extra checks for AI-written tests. Not for writing tests, or for integration and end-to-end tests.
 ---
 
 # Unit test quality

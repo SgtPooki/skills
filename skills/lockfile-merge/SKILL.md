@@ -1,6 +1,6 @@
 ---
 name: lockfile-merge
-description: Merge a base branch (usually main or staging) into a feature branch and resolve package lockfile conflicts by regenerating the lockfile from the base branch's copy. Use when a merge or "update branch from main/staging" hits conflicts in pnpm-lock.yaml or package-lock.json, or when asked to bring a PR branch up to date with its base.
+description: Merge a base branch into a feature branch and resolve pnpm-lock.yaml or package-lock.json conflicts by regenerating from the base copy. Use when a merge or "update branch from main" hits lockfile conflicts, or to bring a PR branch up to date with its base.
 ---
 
 # Lockfile merge

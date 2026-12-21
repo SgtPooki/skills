@@ -1,13 +1,10 @@
 ---
 name: writing-core
 description: >-
-  Universal prose-quality layer for any drafting task — docs, PR descriptions,
-  issues, specs, release notes, announcements. Load whenever you are about to
-  write text a human will read (e.g. "write a README", "draft a PR
-  description", "write the announcement"). Routes to the correct scenario
-  writing skill and enforces the non-negotiables (no AI slop, no fabricated
-  specifics, audience-first). Always use together with exactly one base
-  scenario skill; do not use alone unless no scenario skill matches.
+  Prose-quality layer for any text a human will read: docs, PR descriptions,
+  issues, specs, release notes, announcements. Load before drafting. Routes to
+  exactly one scenario writing skill and enforces the non-negotiables (no AI
+  slop, no fabricated specifics).
 ---
 
 # Writing core: route, draft, gate
