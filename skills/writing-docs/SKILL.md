@@ -2,10 +2,9 @@
 name: writing-docs
 description: >-
   Write persistent project documentation: READMEs, tutorials, how-to guides,
-  reference docs, explanations, and migration guides. Always use with
-  writing-core. Do NOT use for PR descriptions or issues (github-writing),
-  decision records like ADRs/RFCs (writing-spec, even when stored under
-  docs/), or release notes and announcements (writing-community).
+  reference, migration guides. Always use with writing-core. Not for PRs or
+  issues (github-writing), ADRs and RFCs (writing-spec) or release notes
+  (writing-community).
 ---
 
 # Writing Docs

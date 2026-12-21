@@ -1,18 +1,10 @@
 ---
 name: dep-verify
 description: >-
-  Full pre-merge audit of a dependency-update PR (Dependabot, Renovate, or a
-  manual version bump) in ANY ecosystem — npm/pnpm/yarn, GitHub Actions,
-  Docker, Go, Python, Rust, etc. Verifies the PR author is the real bot,
-  checks release age against supply-chain cooldown windows, reads every
-  intermediate changelog, diffs the published artifact for malicious or
-  breaking changes, validates provenance/signatures, reviews the lockfile
-  diff, maps the blast radius in the codebase, runs build/typecheck/tests,
-  and produces a MERGE / MERGE WITH CAUTION / HOLD / REJECT verdict report.
-  Use this whenever the user points at a dependency-update PR, asks "should I
-  merge this dependabot/renovate PR", asks to review/verify/vet a package
-  bump or version update, or asks whether an update has breaking changes or
-  is safe. It never merges — it only reports.
+  Pre-merge audit of a dependency-update PR (Dependabot, Renovate, manual
+  bump) in any ecosystem: bot identity, release age, changelogs, artifact
+  diff, provenance, lockfile, blast radius, tests. Use for "should I merge
+  this dependabot PR" or "is this bump safe". Reports a verdict, never merges.
 ---
 
 # dep-verify: pre-merge audit for dependency updates

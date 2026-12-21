@@ -1,6 +1,6 @@
 ---
 name: fund-filecoin
-description: Get FIL (for gas) and USDFC (for storage) into an Ethereum-style wallet on Filecoin mainnet so the user can pay for Filecoin Onchain Cloud (FOC) storage — e.g. filecoin-pin, the Synapse SDK, FilCDN, or anything built on Filecoin Pay / Warm Storage. Tool-agnostic: uses cast (Foundry), web swaps/bridges, or aggregator APIs. Use when a user is blocked on "needs FIL", "needs USDFC", "fund my Filecoin wallet", "swap to USDFC", "insufficient balance for storage", or setting up payments for any FOC tool.
+description: Get FIL (gas) and USDFC (storage) into a wallet on Filecoin mainnet to pay for Filecoin Onchain Cloud storage (filecoin-pin, Synapse SDK). Use when blocked on "needs FIL", "needs USDFC", "fund my Filecoin wallet", "swap to USDFC" or insufficient balance for storage.
 allowed-tools: Bash, Read, Glob, Grep, Edit, Write, WebFetch
 metadata:
   short-description: Acquire FIL + USDFC on Filecoin mainnet to unblock Onchain Cloud storage

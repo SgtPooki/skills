@@ -1,11 +1,10 @@
 ---
 name: github-writing
 description: >-
-  Write GitHub-native tracker and review text: issues, PR descriptions, review
-  comments, and commit messages. Always use with writing-core (it routes,
-  supplies the prose non-negotiables, and provides the writingcheck gate). Do
-  NOT use for persistent docs (writing-docs), decision records (writing-spec),
-  or public announcements/release notes (writing-community).
+  Write GitHub tracker and review text: issues, PR descriptions, review
+  comments, commit messages. Always use with writing-core. Not for docs
+  (writing-docs), decision records (writing-spec) or release notes
+  (writing-community).
 ---
 
 # GitHub Writing

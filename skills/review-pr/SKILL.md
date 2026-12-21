@@ -1,15 +1,10 @@
 ---
 name: review-pr
 description: >-
-  Full review of a pull request: runs code-standards-review in gate mode as
-  the standards engine, adds a Spec axis (does the diff implement what the
-  originating issue/spec asked — missing requirements, scope creep,
-  implemented-but-wrong), and on request delivers findings as a PENDING
-  GitHub review with inline comments the user publishes manually. Use when
-  the user asks to review a PR, review a teammate's changes, or wants
-  review findings posted to GitHub as a draft. For a standards check
-  without a PR or spec (local diff, greenfield, self-check), use
-  code-standards-review directly.
+  Full PR review: code-standards-review in gate mode plus a Spec axis (does
+  the diff do what the issue asked), optionally posted as a pending GitHub
+  review. Use to review a PR or a teammate's changes. For a local diff with no
+  PR or spec, use code-standards-review.
 ---
 
 # Review a pull request

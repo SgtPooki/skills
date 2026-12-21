@@ -1,6 +1,6 @@
 ---
 name: slide-deck-foc
-description: Build a single self-contained HTML slide deck from notes or analysis, validate it (arithmetic, cross-slide consistency, claims-against-source, writing voice, structure), and publish it to Filecoin Onchain Cloud (FOC) via filecoin-pin so it is shareable as an inbrowser.link/ipfs URL. Use when asked to "build a slide deck", "make a deck", "turn this into slides", "consolidate this into a presentation", or "publish a deck to FOC / Filecoin / IPFS" and share a link.
+description: Build a self-contained HTML slide deck from notes, validate its numbers and claims, and publish it to Filecoin Onchain Cloud via filecoin-pin as a shareable link. Use for "build a slide deck", "turn this into slides" or "publish a deck to FOC / IPFS".
 allowed-tools: Bash, Read, Glob, Grep, Edit, Write
 metadata:
   short-description: Build a one-file slide deck and publish it to Filecoin Onchain Cloud

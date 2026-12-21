@@ -1,17 +1,10 @@
 ---
 name: anti-slop
 description: >-
-  Quality gate for iterative coding work that prevents "code slop" — the
-  measurable degradation (god-functions, copy-paste duplication, branch piles)
-  that coding agents accumulate when they repeatedly modify their own code.
-  Use this skill whenever you are modifying or extending code that already
-  exists — adding a feature, handling a new requirement, fixing a bug in a
-  codebase, doing a second or later pass on code you wrote earlier in the
-  session — and ALWAYS before declaring any non-trivial coding task done.
-  Also use when the user mentions refactoring, tech debt, code quality,
-  maintainability, "clean this up", or complains that code has gotten messy
-  or bloated over time — and when sweeping prose you wrote (PR descriptions,
-  commit messages, comments) for Claude-signature vocabulary.
+  Quality gate against code slop (god-functions, duplication, branch piles)
+  when modifying or extending existing code. Use before calling a non-trivial
+  coding task done, on refactor, tech debt or "clean this up" asks, and to
+  sweep your own PR text and comments for AI-signature vocabulary.
 ---
 
 # Anti-Slop: check your work before deciding you're done

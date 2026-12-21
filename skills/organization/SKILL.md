@@ -1,6 +1,6 @@
 ---
 name: organization
-description: Run one of the user's named teams of agents (design team, QA team, engineering team, infra team, GTM team, product launch team) or stand up a new one, and keep a reusable record of it. Use it, instead of making up your own roster, when the user says "check with my X team", "ask my CTO", "ask my mentor", "QA this", "QA this site", "bash on this", "test the preview", "productionize this", "is this ready to ship", "is this deployable", or asks to spin up a team, company, startup, panel or review board of agents.
+description: Run one of the user's named agent teams (design, QA, engineering, infra, GTM, product launch) or stand up a new one, and keep a record. Use instead of an ad hoc roster when the user says "check with my X team", "ask my CTO", "QA this", "is this ready to ship", or asks to spin up a team of agents.
 ---
 
 An **organization** is a named team of subagents with fixed roles. Its **record** is one file that lets the same team be started again without redesign.
